@@ -1,0 +1,20 @@
+default_agent: navigation_equipment_manuals_mcp_server_agentcore
+agents:
+  navigation_equipment_manuals_mcp_server_agentcore:
+    name: navigation_equipment_manuals_mcp_server_agentcore
+    entrypoint: navigation_equipment_manuals_mcp_server/server.py
+    platform: linux/arm64
+    container_runtime: none
+    aws:
+      execution_role: arn:aws:iam::205662215339:role/AmazonBedrockAgentCoreSDKRuntime-ap-south-1-645a687eb7
+      execution_role_auto_create: false
+      account: '205662215339'
+      region: ap-south-1
+      ecr_repository: 205662215339.dkr.ecr.ap-south-1.amazonaws.com/agent/siya-agentcore
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: MCP
+      observability:
+        enabled: true
